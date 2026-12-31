@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="intro">
+  <p>{{ .Site.Params.tagline }}</p>
+</section>
+{{ $paginator := .Paginate .Site.RegularPages }}
+<ul class="post-list">
+  {{ range $paginator.Pages }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span class="meta">{{ .Date.Format "January 2, 2006" }}</span>
+  </li>
+  {{ end }}
+</ul>
+{{ if or $paginator.HasPrev $paginator.HasNext }}
+<nav class="pagination">
+  {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL | relURL }}">&larr; newer</a>{{ end }}
+  {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL | relURL }}">older &rarr;</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}
