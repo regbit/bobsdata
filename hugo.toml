@@ -14,7 +14,7 @@ publishDir = "public"
   pagerSize = 10
 
 [params]
-  description = "Lukewarm takes about exploding topics for hot debates"
+  description = "Lukewarm takes on the AI transition in software and data engineering: platforms, orchestration, pipelines, self-hosted AI, and the people doing the work."
   tagline = "Lukewarm takes about exploding topics for hot debates"
 
 [markup]
