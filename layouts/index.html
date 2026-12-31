@@ -1,7 +1,9 @@
 {{ define "main" }}
+{{ with .Site.Params.tagline }}
 <section class="intro">
-  <p>{{ .Site.Params.tagline }}</p>
+  <p>{{ . }}</p>
 </section>
+{{ end }}
 {{ $paginator := .Paginate .Site.RegularPages }}
 <ul class="post-list">
   {{ range $paginator.Pages }}

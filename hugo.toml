@@ -1,6 +1,6 @@
 baseURL = "https://bobsdata.dev/"
 locale = "en-us"
-title = "Bob's Data" # TODO: confirm site title
+title = "Bob's Data"
 
 # Repo layout per AGENTS.md: posts/ is the published content directory,
 # drafts/ stays outside Hugo (reviewed in reviews/, moved to posts/ on accept).
@@ -14,8 +14,9 @@ publishDir = "public"
   pagerSize = 10
 
 [params]
-  description = "TODO: one-line site description"
-  tagline = "TODO: one-line tagline"
+  # Fill in when ready; empty values are simply not rendered.
+  description = ""
+  tagline = ""
 
 [markup]
   [markup.highlight]
