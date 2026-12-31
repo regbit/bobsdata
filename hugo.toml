@@ -14,9 +14,8 @@ publishDir = "public"
   pagerSize = 10
 
 [params]
-  # Fill in when ready; empty values are simply not rendered.
-  description = ""
-  tagline = ""
+  description = "Lukewarm takes about exploding topics for hot debates"
+  tagline = "Lukewarm takes about exploding topics for hot debates"
 
 [markup]
   [markup.highlight]
