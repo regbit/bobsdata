@@ -5,7 +5,7 @@ Hugo static site. See `drafts/blog-plan.md` for the content plan and
 
 ## Layout mapping
 
-This is the PUBLIC repo. The private editorial workspace lives in `../write/`
+This is the PUBLIC repo. The private editorial workspace lives in `../writing/`
 (drafts, reviews, editorial rules) and must never be committed here.
 
 | Path | Role |
@@ -13,7 +13,7 @@ This is the PUBLIC repo. The private editorial workspace lives in `../write/`
 | `posts/` | Hugo content directory (published posts). `contentDir = "posts"` in `hugo.toml` |
 | `assets/` | Images and diagrams |
 | `layouts/`, `static/` | Site templates and CSS (no external theme) |
-| `../write/drafts/` | Staging area (private repo). Draft -> review -> author accepts -> move to `posts/` |
+| `../writing/drafts/` | Staging area (private repo). Draft -> review -> author accepts -> move to `posts/` |
 
 ## Local development
 
