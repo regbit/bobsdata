@@ -48,4 +48,7 @@ description: "One-line summary (also used for meta description)"
 - [ ] Confirm site title (`hugo.toml`) and add `params.tagline` / `params.description`.
 - [ ] Enable giscus comments: set up a GitHub discussions repo, fill in
       `layouts/partials/comment.html`, remove the `{{ if false }}` guard.
-- [x] Buy `bobsdata.dev` (done, on Cloudflare — 2026-12). Remaining: point it at Pages after the site is deployed.
+- [x] Buy `bobsdata.dev` (done, on Cloudflare — 2026-12).
+- [x] Deploy: Cloudflare Pages project `bobsdata` (build `hugo`, output `public`,
+      GitHub source `regbit/bobsdata`), live at bobsdata.pages.dev and
+      bobsdata.dev (CNAME, active — 2026-12-31).
