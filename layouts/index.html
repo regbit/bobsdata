@@ -4,7 +4,8 @@
   <p>{{ . }}</p>
 </section>
 {{ end }}
-{{ $paginator := .Paginate .Site.RegularPages }}
+{{ $posts := where .Site.RegularPages "Params.kind" "ne" "about" }}
+{{ $paginator := .Paginate $posts }}
 <ul class="post-list">
   {{ range $paginator.Pages }}
   <li>

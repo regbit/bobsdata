@@ -18,7 +18,12 @@
     {{ block "main" . }}{{ end }}
   </main>
   <footer>
-    <p>&copy; {{ now.Year }} {{ .Site.Title }} · built with <a href="https://gohugo.io/">Hugo</a></p>
+    <p>
+      <a href="https://github.com/regbit">GitHub</a>
+      <a href="https://www.linkedin.com/in/robertabaev/">LinkedIn</a>
+      <a href="{{ "/about/" | relURL }}">About</a>
+      · built with <a href="https://gohugo.io/">Hugo</a>
+    </p>
   </footer>
 </body>
 </html>

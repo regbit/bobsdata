@@ -42,6 +42,10 @@ a { color: var(--accent); }
 .intro { color: var(--muted); }
 
 footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+footer p a { margin-right: 0.75rem; }
+
+.contact { list-style: none; padding: 0; }
+.contact li { margin: 0.25rem 0; }
 
 pre { background: var(--border); padding: 0.75rem; overflow-x: auto; border-radius: 4px; }
 code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.9em; }
