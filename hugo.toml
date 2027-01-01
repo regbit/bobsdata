@@ -16,6 +16,12 @@ publishDir = "public"
 [params]
   description = "Lukewarm takes on the AI transition in software and data engineering: platforms, orchestration, pipelines, self-hosted AI, and the people doing the work."
   tagline = "Lukewarm takes about exploding topics for hot debates"
+  author = "Robert Abaev"
+  # NOTE: 'now' blurb is placeholder from the design mock — edit before deploying.
+  email = "robert.abaev.adr@gmail.com"
+  github = "https://github.com/regbit"
+  linkedin = "https://www.linkedin.com/in/robertabaev/"
+  now = 'Rebuilding the lakehouse on Iceberg. Reading "Designing Data-Intensive Applications" again.'
 
 [markup]
   [markup.highlight]

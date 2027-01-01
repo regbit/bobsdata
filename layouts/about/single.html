@@ -1,21 +1,31 @@
 {{ define "main" }}
-<article>
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  <ul class="contact">
-    <li><a href="https://github.com/regbit">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/robertabaev/">LinkedIn</a></li>
-  </ul>
+<article class="post wrap">
+  <h1 class="post-title">{{ .Title }}</h1>
+  <div class="post-grid">
+    <div class="post-body">
+      {{ .Content }}
+    </div>
+    <aside class="sidebar">
+      <div class="side-block">
+        <h2 class="side-title">CONTACT.TXT</h2>
+        <ul class="side-links">
+          {{ with .Site.Params.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+          <li><a href="{{ .Site.Params.github | default "https://github.com/regbit" }}">github.com/regbit</a></li>
+          <li><a href="{{ .Site.Params.linkedin | default "https://www.linkedin.com/in/robertabaev/" }}">linkedin.com/in/robertabaev</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Robert Abaev",
+    "name": "{{ .Site.Params.author | default "Robert Abaev" }}",
     "url": "{{ .Site.BaseURL }}",
     "jobTitle": "Data platform lead",
     "sameAs": [
-      "https://github.com/regbit",
-      "https://www.linkedin.com/in/robertabaev/"
+      "{{ .Site.Params.github | default "https://github.com/regbit" }}",
+      "{{ .Site.Params.linkedin | default "https://www.linkedin.com/in/robertabaev/" }}"
     ]
   }
   </script>

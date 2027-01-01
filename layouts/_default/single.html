@@ -1,8 +1,51 @@
 {{ define "main" }}
-<article>
-  <h1>{{ .Title }}</h1>
-  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
-  {{ .Content }}
+{{ $posts := where .Site.RegularPages "Layout" "ne" "about" }}
+{{ $sorted := $posts.ByDate.Reverse }}
+{{ $num := 1 }}
+{{ range $i, $p := $sorted }}{{ if eq $p.Permalink $.Permalink }}{{ $num = add $i 1 }}{{ end }}{{ end }}
+
+<article class="post wrap">
+  <div class="post-meta">
+    <span class="num">{{ printf "%03d" $num }}</span>
+    <span>{{ .Date.Format "01/02/06" }}</span>
+    {{ with index .Params "tags" }}<span>{{ upper (index . 0) }}</span>{{ end }}
+    <span>{{ .ReadingTime }} MIN READ</span>
+  </div>
+  <h1 class="post-title">{{ .Title }}</h1>
+  {{ with .Description }}<p class="post-lede">{{ . }}</p>{{ end }}
+
+  <div class="post-grid">
+    <div class="post-body">
+      {{ .Content }}
+    </div>
+    <aside class="sidebar">
+      {{ if .TableOfContents }}
+      <div class="side-block">
+        <h2 class="side-title">CONTENTS.TXT</h2>
+        {{ .TableOfContents }}
+      </div>
+      {{ end }}
+      <div class="side-block">
+        <h2 class="side-title">META.TXT</h2>
+        <p class="side-text">{{ .WordCount }} words</p>
+        <p class="side-text">{{ .ReadingTime }} min read</p>
+        <p class="side-text">{{ .Date.Format "01/02/06" }}</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="post-nav">
+    <a class="btn btn-outline" href="{{ "/" | relURL }}">&lt;- BACK</a>
+    <a class="btn btn-primary" href="{{ "/" | relURL }}">ALL POSTS</a>
+  </div>
 </article>
-{{ partial "comment.html" . }}
+
+<section class="comments wrap">
+  <div class="comments-head">
+    <span class="cmd"><span class="ps1">C:\&gt;</span> giscus comments</span>
+  </div>
+  <div class="giscus">
+    {{ partial "comment.html" . }}
+  </div>
+</section>
 {{ end }}

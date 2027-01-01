@@ -1,0 +1,29 @@
+{{/* Terminal chrome bar: context-aware prompt + DOS meta + nav.
+     The prompt reads like a shell session for the current page. */}}
+{{ $cmd := "dir posts /o:-d" }}
+{{ if .IsHome }}
+  {{ $cmd = "blog.exe /monochrome" }}
+{{ else if eq .Kind "page" }}
+  {{ if eq .Layout "about" }}
+    {{ $cmd = "type ABOUT.TXT" }}
+  {{ else }}
+    {{ $cmd = printf "open posts\\%s.txt" .File.ContentBaseName }}
+  {{ end }}
+{{ end }}
+{{ $latest := "/" | relURL }}
+{{ $lp := where .Site.RegularPages "Layout" "ne" "about" }}
+{{ if $lp }}{{ $rev := $lp.ByDate.Reverse }}{{ $latest = (index $rev 0).RelPermalink }}{{ end }}
+
+<header class="chrome">
+  <div class="chrome-inner">
+    <span class="chrome-prompt"><span class="ps1">C:\&gt;</span> {{ $cmd }}</span>
+    <span class="chrome-right">
+      <span class="chrome-meta">MS-DOS 6.22&nbsp;&nbsp;(C) 1981-1993</span>
+      <nav class="chrome-nav">
+        <a href="{{ "/" | relURL }}" {{ if .IsHome }}class="active"{{ end }}>HOME</a>
+        <a href="{{ $latest }}">LATEST</a>
+        <a href="{{ "/about/" | relURL }}" {{ if eq .Layout "about" }}class="active"{{ end }}>ABOUT</a>
+      </nav>
+    </span>
+  </div>
+</header>

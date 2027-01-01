@@ -1,23 +1,90 @@
 {{ define "main" }}
-{{ with .Site.Params.tagline }}
-<section class="intro">
-  <p>{{ . }}</p>
-</section>
-{{ end }}
-{{ $posts := where .Site.RegularPages "Params.layout" "ne" "about" }}
+{{ $posts := where .Site.RegularPages "Layout" "ne" "about" }}
 {{ $paginator := .Paginate $posts }}
-<ul class="post-list">
-  {{ range $paginator.Pages }}
-  <li>
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    <span class="meta">{{ .Date.Format "January 2, 2006" }}</span>
-  </li>
-  {{ end }}
-</ul>
-{{ if or $paginator.HasPrev $paginator.HasNext }}
-<nav class="pagination">
-  {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL | relURL }}">&larr; newer</a>{{ end }}
-  {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL | relURL }}">older &rarr;</a>{{ end }}
-</nav>
-{{ end }}
+{{ $hasTags := gt (len .Site.Taxonomies.tags) 0 }}
+{{ $latest := "#posts" }}
+{{ if $posts }}{{ $rev := $posts.ByDate.Reverse }}{{ $latest = (index $rev 0).RelPermalink }}{{ end }}
+
+<section class="hero wrap">
+  <p class="hero-prompt"><span class="ps1">C:\&gt;</span> type README.TXT</p>
+  <h1 class="hero-title">{{ .Site.Title }}</h1>
+  <p class="hero-blurb">I build data pipelines and yap about what breaks at scale. {{ .Site.Params.tagline }}</p>
+  <a class="btn btn-primary" href="{{ $latest }}">READ POSTS_</a>
+</section>
+
+<section class="statusbar">
+  <div class="statusbar-inner">
+    <span class="stats">
+      <span>POSTS <b>{{ len $posts }}</b></span>
+      <span>UPTIME <b>99.98%</b></span>
+      <span>EVENTS/DAY <b>2.1B</b></span>
+    </span>
+    <span>LAST DEPLOY 2H AGO</span>
+  </div>
+</section>
+
+<div class="wrap home-grid" id="posts">
+  <div class="listing{{ if not $hasTags }} cols-3{{ end }}">
+    <div class="listing-head">
+      <span class="listing-cmd"><span class="ps1">C:\&gt;</span> dir posts /o:-d</span>
+      <span class="listing-count">{{ len $posts }} file(s)</span>
+    </div>
+    <div class="listing-cols">
+      <span class="col-name">NAME</span>
+      <span class="col-date">DATE</span>
+      {{ if $hasTags }}<span class="col-tag">TAG</span>{{ end }}
+      <span class="col-size">SIZE</span>
+    </div>
+    {{ range $paginator.Pages }}
+    <article class="file-row">
+      <div class="file-row-top">
+        <a class="file-name" href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .File.ContentBaseName }}.txt</a>
+        <span class="file-date">{{ .Date.Format "01/02/06" }}</span>
+        {{ if $hasTags }}<span class="file-tag">{{ with index .Params "tags" }}{{ index . 0 }}{{ end }}</span>{{ end }}
+        <span class="file-size">{{ .WordCount }}</span>
+      </div>
+      <p class="file-desc">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}</p>
+      <a class="file-open" href="{{ .RelPermalink }}">OPEN &gt;</a>
+    </article>
+    {{ else }}
+    <p class="listing-empty">No files found.</p>
+    {{ end }}
+    {{ if gt $paginator.TotalPages 1 }}
+    <nav class="pagination">
+      {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL | relURL }}">&lt; prev</a>{{ end }}
+      {{ range $paginator.Pagers }}
+        {{ if eq . $paginator.Page }}<span class="current">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL | relURL }}">{{ .PageNumber }}</a>{{ end }}
+      {{ end }}
+      {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL | relURL }}">next &gt;</a>{{ end }}
+    </nav>
+    {{ end }}
+  </div>
+
+  <aside class="sidebar">
+    {{ if $hasTags }}
+    <div class="side-block">
+      <h2 class="side-title">STACK.TXT</h2>
+      <ul class="tag-list">
+        {{ range $term, $pages := .Site.Taxonomies.tags }}
+        <li><a href="{{ $term.URL | relURL }}">{{ upper $term.Title }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+    {{ with .Site.Params.now }}
+    <div class="side-block">
+      <h2 class="side-title">NOW.TXT</h2>
+      <p class="side-text">{{ . }}</p>
+    </div>
+    {{ end }}
+    <div class="side-block">
+      <h2 class="side-title">CONTACT.TXT</h2>
+      <ul class="side-links">
+        {{ with .Site.Params.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+        <li><a href="{{ .Site.Params.github | default "https://github.com/regbit" }}">github.com/regbit</a></li>
+        <li><a href="{{ .Site.Params.linkedin | default "https://www.linkedin.com/in/robertabaev/" }}">linkedin.com/in/robertabaev</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
 {{ end }}

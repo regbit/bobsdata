@@ -1,0 +1,12 @@
+{{/* Terminal footer: exit line, social links, copyright. */}}
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-exit"><span class="ps1">C:\&gt;</span> exit 0 files removed</span>
+    <span class="footer-links">
+      {{ with .Site.Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      <a href="{{ .Site.Params.github | default "https://github.com/regbit" }}">github.com/regbit</a>
+      <a href="{{ .Site.Params.linkedin | default "https://www.linkedin.com/in/robertabaev/" }}">linkedin.com/in/robertabaev</a>
+    </span>
+    <span class="footer-copy">&copy; {{ now.Format "2006" }} R. ABAEV</span>
+  </div>
+</footer>
